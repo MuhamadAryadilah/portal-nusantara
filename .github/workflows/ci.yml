@@ -22,3 +22,19 @@ jobs:
 
       - name: Jalankan tes
         run: python -m pytest
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t portal-nusantara:ci .
+
+      - name: Tes container
+        run: |
+          docker run -d --name portal -p 8000:8000 portal-nusantara:ci
+          sleep 5
+          curl --fail http://127.0.0.1:8000/health
+          docker rm -f portal
