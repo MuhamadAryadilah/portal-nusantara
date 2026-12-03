@@ -1,0 +1,25 @@
+name: Publish Image
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Login ke GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build dan push image
+        run: |
+          OWNER=${GITHUB_REPOSITORY_OWNER,,}
+          IMAGE=ghcr.io/$OWNER/portal-nusantara
+          docker build -t $IMAGE:${GITHUB_REF_NAME} .
+          docker push $IMAGE:${GITHUB_REF_NAME}
