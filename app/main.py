@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok", layanan="portal-nusantara")
+    return jsonify(status="ok", layanan="portal-nusantara", versi="1.1.0")
 
 
 if __name__ == "__main__":
