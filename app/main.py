@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, jsonify
 
 app = Flask(__name__)
@@ -5,7 +7,8 @@ app = Flask(__name__)
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok", layanan="portal-nusantara", versi="1.2.2")
+    versi = os.environ.get("APP_VERSION", "dev")
+    return jsonify(status="ok", layanan="portal-nusantara", versi=versi)
 
 
 if __name__ == "__main__":
