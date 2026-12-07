@@ -22,5 +22,5 @@ jobs:
         run: |
           OWNER=${GITHUB_REPOSITORY_OWNER,,}
           IMAGE=ghcr.io/$OWNER/portal-nusantara
-          docker build -t $IMAGE:${GITHUB_REF_NAME} .
+          docker build --build-arg APP_VERSION=${GITHUB_REF_NAME} -t $IMAGE:${GITHUB_REF_NAME} .
           docker push $IMAGE:${GITHUB_REF_NAME}
