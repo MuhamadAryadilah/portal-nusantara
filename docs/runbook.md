@@ -124,12 +124,14 @@ Format MAJOR.MINOR.PATCH, misalnya v1.2.3.
        git pull
        git log --oneline --first-parent -3
 
-3. Buat tag beranotasi (annotated) dengan pesan, lalu kirim:
+3. Setelah memastikan commit teratas adalah merge PR yang dimaksud, buat tag beranotasi (annotated) dengan pesan, lalu kirim:
 
        git tag -a v1.2.3 -m "Ringkasan perubahan"
        git push origin v1.2.3
 
-4. Buka tab Actions, tunggu run Publish Image untuk tag itu hijau.
+4. Buka tab Actions. Run Publish Image menunggu persetujuan environment
+   production. Klik Review deployments, centang production, lalu Approve and
+   deploy. Tunggu job publish hijau.
 5. Cek image muncul di Packages pada halaman repo.
 6. Buat GitHub Release dari tag tersebut dengan catatan perubahan.
 
@@ -234,7 +236,7 @@ yang hanya memanggil /health tidak menangkap error pada endpoint lain.
 
 Field versi pada /health ditulis manual di kode dan tertinggal di 1.1.0
 padahal rilis sudah v1.2.1. Diperbaiki lewat hotfix v1.2.2.
-Tindak lanjut: ambil nomor versi otomatis dari tag saat build.
+Diperbaiki di v1.3.0: versi diambil dari tag lewat build argument APP_VERSION.
 
 ### Konflik merge pada dua file
 
@@ -257,6 +259,13 @@ sensitif di dalamnya.
 Jalankan hanya isi blok perintah. Teks hasil atau kutipan error yang ter-paste
 akan dibaca sebagai perintah dan menghasilkan error palsu.
 
+### Tag dibuat sebelum PR di-merge
+
+Tag v1.3.0 sempat dibuat saat PR yang dimaksud belum di-merge, sehingga tag
+nempel di commit lama. Tag dihapus lalu dibuat ulang setelah merge, karena
+belum ada image atau Release yang terbit darinya. Pelajaran: buat tag hanya
+setelah git log memastikan commit yang benar ada di atas main.
+
 ## 8. Daftar rilis
 
 - v1.0.0  rilis pertama: endpoint health, tes, dan CI.
@@ -264,3 +273,6 @@ akan dibaca sebagai perintah dan menghasilkan error palsu.
 - v1.2.0  BERMASALAH: endpoint /info error 500. Hindari versi ini.
 - v1.2.1  pembatalan endpoint /info.
 - v1.2.2  hotfix: field versi pada /health diperbarui.
+- v1.2.3  penerbitan image menunggu persetujuan environment production.
+- v1.3.0  versi pada /health diambil otomatis dari tag rilis.
+
